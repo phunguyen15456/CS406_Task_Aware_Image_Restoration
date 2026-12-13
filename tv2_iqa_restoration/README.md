@@ -8,7 +8,7 @@ Tài liệu bàn giao chi tiết cho TV3 và TV4 xem tại [`HANDOVER_TV2.md`](.
 # 1. Tạo virtual environment bằng Python 3.13
 py -3.13 -m venv tv2_iqa_restoration\.venv
 
-# 2. Cài PyTorch + torchvision hỗ trợ CUDA 12.4 (tương thích GTX 1060 sm_61)
+# 2. Cài PyTorch + torchvision hỗ trợ CUDA 12.4 
 tv2_iqa_restoration\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 
 # 3. Cài các thư viện IQA, xử lý ảnh và vẽ biểu đồ
