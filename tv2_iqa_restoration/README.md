@@ -2,7 +2,8 @@
 
 Tài liệu bàn giao chi tiết cho TV3 và TV4 xem tại [`HANDOVER_TV2.md`](./HANDOVER_TV2.md).
 
-## 1. Cài đặt môi trường (Windows + GTX 1060 6GB, CUDA 12.4)
+## 1. Cài đặt môi trường 
+
 
 ```powershell
 # 1. Tạo virtual environment bằng Python 3.13
