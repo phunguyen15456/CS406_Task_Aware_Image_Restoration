@@ -1,0 +1,14 @@
+# Core dependencies for TV2 (IQA & Restoration Baselines)
+# For GTX 1060 6GB (CUDA 12.x), install PyTorch with CUDA support, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+numpy>=1.26.0
+pandas>=2.0.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+pyyaml>=6.0
+scikit-image>=0.22.0
+tqdm>=4.66.0
+lpips>=0.1.4
+DISTS-pytorch>=0.1
+einops>=0.7          # Restormer (third_party/restormer_arch.py)
+matplotlib>=3.8.0

@@ -1,0 +1,35 @@
+# TV2 — IQA & Preprocessing Configuration
+# Matches TV1 dataset conventions in Task_Aware_Image_Restoration_dataset/configs/degradation_config.yaml
+
+dataset:
+  processed_root: "Task_Aware_Image_Restoration_dataset/processed_dataset"
+  pairs_csv: "Task_Aware_Image_Restoration_dataset/handover/TV2_clean_degraded_pairs.csv"
+
+preprocessing:
+  color_space: "RGB"
+  apply_exif_transpose: false
+  grayscale_to_rgb: true
+  pixel_range: [0.0, 1.0]
+  dtype: "float32"
+  resize: null  # Never resize for IQA or bbox alignment
+
+iqa:
+  device: "auto"  # "cuda" if available else "cpu"
+  batch_size: 1   # VOC2007 images have varying (H, W), so per-image or grouped-by-shape
+  metrics:
+    psnr:
+      data_range: 1.0
+    ssim:
+      data_range: 1.0
+      win_size: 11
+      gaussian_weights: true
+    lpips:
+      net: "alex"       # Fixed backbone for TV2/TV3/TV4: "alex" or "vgg"
+      input_range: [-1.0, 1.0]
+    dists:
+      input_range: [0.0, 1.0]
+
+output:
+  dir: "tv2_iqa_restoration/outputs/iqa"
+  per_image_csv: "degraded_iqa_per_image.csv"
+  summary_csv: "degraded_iqa_summary.csv"

@@ -1,0 +1,14 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Heavy binary artifacts & restored image folders
+tv2_iqa_restoration/pretrained/*.pth
+tv2_iqa_restoration/checkpoints/*.pth
+tv2_iqa_restoration/checkpoints/**/*.pth
+tv2_iqa_restoration/outputs/restored/
+Task_Aware_Image_Restoration_dataset/processed_dataset/clean/
+Task_Aware_Image_Restoration_dataset/processed_dataset/degraded/
+Task_Aware_Image_Restoration_dataset/processed_dataset/annotations/voc2007/Annotations/

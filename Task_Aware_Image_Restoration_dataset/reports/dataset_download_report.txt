@@ -1,0 +1,10 @@
+CHECKPOINT 0 - DATASET DOWNLOAD REPORT
+Thời điểm kiểm tra: 2026-12-09T08:38:45
+Dữ liệu được tải từ nguồn chính thức (Phần 0A) và giải nén vào /content/raw_data.
+
+VOC jpg: 9963 (kỳ vọng 9963)
+VOC xml: 9963 (kỳ vọng 9963)
+
+Archive trong /content/drive/MyDrive/Task_Aware_Image_Restoration/archives:
+  VOCtest_06-Nov-2007.tar: 0.42 GB
+  VOCtrainval_06-Nov-2007.tar: 0.43 GB

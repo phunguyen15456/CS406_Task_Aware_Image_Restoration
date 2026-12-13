@@ -1,0 +1,4 @@
+dataset,split,n_images,n_with_objects,n_objects,n_selected_for_degradation
+voc2007,test,4952,4952,14976,500
+voc2007,train,2501,2501,7844,500
+voc2007,val,2510,2510,7818,250

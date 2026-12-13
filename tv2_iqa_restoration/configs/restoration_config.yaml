@@ -1,0 +1,51 @@
+# TV2 — Image Restoration Baselines Configuration (Phase 3 - Option B)
+
+seed: 2024
+
+dataset:
+  processed_root: "Task_Aware_Image_Restoration_dataset/processed_dataset"
+  pairs_csv: "Task_Aware_Image_Restoration_dataset/handover/TV2_clean_degraded_pairs.csv"
+
+nafnet_finetune:
+  model_name: "nafnet_w32_multideg"
+  arch:
+    img_channel: 3
+    width: 32
+    middle_blk_num: 1
+    enc_blk_nums: [1, 1, 1, 28]
+    dec_blk_nums: [1, 1, 1, 1]
+  pad_multiple: 16
+  train:
+    patch_size: 128
+    batch_size: 8
+    num_workers: 4
+    epochs: 15
+    lr: 2.0e-4
+    min_lr: 1.0e-6
+    weight_decay: 0.0
+    use_amp: true
+    grad_clip: 1.0
+    val_max_samples: 300   # Fast val PSNR check each epoch (stratified or fixed subset)
+  checkpoint_dir: "tv2_iqa_restoration/checkpoints/nafnet_w32_multideg"
+  log_csv: "tv2_iqa_restoration/outputs/restoration/nafnet_train_log.csv"
+
+baseline2_pretrained:
+  model_name: "restormer_fbcnn_pretrained"
+  weights_dir: "tv2_iqa_restoration/pretrained"
+  # Oracle routing by known degradation type (see src/restoration/pretrained_router.py)
+  routes:
+    gaussian_noise: "Restormer gaussian_color_denoising_blind (AWGN sigma 0-50)"
+    gaussian_blur: "Restormer single_image_defocus_deblurring (DPDD)"
+    jpeg_compression: "FBCNN fbcnn_color (blind, predicted QF)"
+  pad_multiple: 8
+  use_amp: false        # GTX 1060 (Pascal) has no fast FP16; FP32 first
+  tile_size: 256        # Used only as fallback on CUDA OOM
+  tile_overlap: 32
+
+inference:
+  splits: ["test"]
+  output_dir: "tv2_iqa_restoration/outputs/restored"
+  metadata_dir: "tv2_iqa_restoration/outputs/restoration"
+  use_amp: true
+  tile_size: 0       # 0 = full image with reflect-pad; >0 = tiled inference for tight VRAM
+  tile_overlap: 32

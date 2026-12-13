@@ -1,0 +1,12 @@
+seed: 2024
+base_dir: /content/drive/MyDrive/Task_Aware_Image_Restoration
+voc_root: /content/raw_data/VOCdevkit/VOC2007
+split_policy:
+  voc2007: official train/val/test (ImageSets/Main)
+subset:
+  voc2007:
+    train: 500
+    val: 250
+    test: 500
+require_annotation_for_subset: true
+created: '2026-12-09T08:39:07'

@@ -1,0 +1,29 @@
+DATASET SUMMARY
+2026-12-09T08:38:58
+
+[voc2007 / train]
+  official_split_size: 2501
+  split_ids_without_annotation: 0
+[voc2007 / val]
+  official_split_size: 2510
+  split_ids_without_annotation: 0
+[voc2007 / trainval]
+  official_split_size: 5011
+  split_ids_without_annotation: 0
+[voc2007 / test]
+  official_split_size: 4952
+  split_ids_without_annotation: 0
+[voc2007 / all]
+  num_jpg: 9963
+  num_xml: 9963
+  jpg_without_xml: 0
+  xml_without_jpg: 0
+  images_unreadable: 0
+  xml_unreadable: 0
+  filename_mismatch: 0
+  size_mismatch_xml_vs_image: 0
+  num_objects: 30638
+  num_difficult_objects: 5998
+  invalid_bbox: 0
+  unknown_class_objects: 0
+  images_without_objects: 0
