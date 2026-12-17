@@ -15,15 +15,12 @@ Nghiên cứu mối quan hệ giữa chất lượng ảnh theo cảm nhận (IQ
 
 ---
 
-## Tải Checkpoint & Ảnh Restored (GitHub Releases)
+## Checkpoint & Ảnh Restored
 
-Các file nhị phân nặng (>50 MB) được đính kèm tại mục **[GitHub Releases](https://github.com/phunguyen15456/CS406_Task_Aware_Image_Restoration/releases)** của repository:
+* **Toàn bộ Checkpoint đã có sẵn trực tiếp trong repo** (cần cài `git-lfs` khi clone để kéo đủ `fbcnn_color.pth`):
+  * **NAFNet-FT (Baseline 1 — cho TV3):** `tv2_iqa_restoration/checkpoints/nafnet_w32_multideg/best.pth` (`65.5 MB`)
+  * **Restormer + FBCNN (Baseline 2):** `tv2_iqa_restoration/pretrained/` (`gaussian_color_denoising_blind.pth`, `single_image_defocus_deblurring.pth`, `fbcnn_color.pth`)
 
-1. **`nafnet_w32_multideg_best.pth` (~65.5 MB)** — Dành cho **TV3**:
-   * Đặt vào: `tv2_iqa_restoration/checkpoints/nafnet_w32_multideg/best.pth`
-2. **`restored_nafnet_w32_multideg_test.zip` (~1.50 GB)** — 6,000 ảnh test khôi phục của Baseline 1 (dành cho **TV4**):
-   * Giải nén vào: `tv2_iqa_restoration/outputs/restored/nafnet_w32_multideg/`
-3. **`restored_restormer_fbcnn_pretrained_test.zip` (~1.16 GB)** — 6,000 ảnh test khôi phục của Baseline 2 (dành cho **TV4**):
-   * Giải nén vào: `tv2_iqa_restoration/outputs/restored/restormer_fbcnn_pretrained/`
-
-*(Để tự tải 3 checkpoint pretrained gốc của Restormer & FBCNN phục vụ chạy lại Baseline 2, chạy `python tv2_iqa_restoration/scripts/download_pretrained.py`).*
+* **12,000 ảnh test đã khôi phục (~2.7 GB)** được đính kèm tại mục **[GitHub Releases](https://github.com/phunguyen15456/CS406_Task_Aware_Image_Restoration/releases)** của repository:
+  1. **`restored_nafnet_w32_multideg_test.zip` (~1.50 GB)** — giải nén vào `tv2_iqa_restoration/outputs/restored/nafnet_w32_multideg/`
+  2. **`restored_restormer_fbcnn_pretrained_test.zip` (~1.17 GB)** — giải nén vào `tv2_iqa_restoration/outputs/restored/restormer_fbcnn_pretrained/`

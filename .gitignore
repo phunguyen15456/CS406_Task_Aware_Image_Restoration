@@ -4,10 +4,10 @@ venv/
 __pycache__/
 *.pyc
 
-# Heavy binary artifacts & restored image folders
-tv2_iqa_restoration/pretrained/*.pth
-tv2_iqa_restoration/checkpoints/*.pth
-tv2_iqa_restoration/checkpoints/**/*.pth
+# Optimizer resume state (best.pth and pretrained/*.pth ARE tracked in repo)
+tv2_iqa_restoration/checkpoints/**/last.pth
+
+# Heavy restored image folders & raw dataset images
 tv2_iqa_restoration/outputs/restored/
 Task_Aware_Image_Restoration_dataset/processed_dataset/clean/
 Task_Aware_Image_Restoration_dataset/processed_dataset/degraded/
